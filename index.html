@@ -80,10 +80,16 @@
   .rpx h3{font-family:var(--serif);font-weight:500;font-size:26px;text-align:center;margin-bottom:4px}
   .rpx .lead{text-align:center;color:var(--mute);font-size:12.5px;line-height:1.5;margin:0 auto 16px;max-width:420px}
   .mods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  .mod{background:#fff;border:1px solid var(--line2);text-align:center;padding-bottom:8px}
+  .mod{background:#fff;border:1px solid var(--line2);text-align:center;padding:0 0 8px;cursor:pointer}
+  .mod.sel{outline:2px solid var(--txt);outline-offset:-2px}
+  .kitbox{margin-top:14px;scroll-margin-top:120px}
+  .kithead{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .kithead img{width:64px;height:64px;object-fit:cover}
+  .kithead b{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .kithead small{font-size:11px;color:var(--mute)}
   .mod img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}
   .mod b{display:block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-top:7px}
-  .mod small{font-size:10px;color:var(--gold2);font-weight:600}
+  .mod small{font-size:10px;color:var(--gold2);font-weight:600;display:block}
   .mod.out{opacity:.45}
   .kitbox{background:#fff;border:1px solid var(--line2);padding:16px 14px}
   .kitbox .lbl{font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);margin:14px 0 8px}
@@ -293,6 +299,13 @@ const CATS = [{id:"g-shock",label:"G-Shock"},{id:"royal-pop",label:"Royal Pop"},
 const P = Object.fromEntries(DATA.products.map(p=>[p.id,p]));
 const sq=k=>(DATA.stock&&DATA.stock[k])||0;
 (DATA.kits||[]).forEach(k=>{k.dispo=Math.min(...k.parts.map(g=>g.reduce((a,x)=>a+sq(x),0)));P[k.id]=k});
+const MODS=Object.fromEntries((DATA.models||[]).map(([id,n,pos])=>[id,{id,n,pos}]));
+/* montre + bracelet : un produit par montre et par combinaison */
+(DATA.models||[]).forEach(([mid,n,pos])=>(DATA.kits||[]).filter(k=>k.pos===pos).forEach(k=>{
+  const id=`full-${mid}-${k.id}`, parts=[[mid],...k.parts];
+  P[id]={id,cat:"royal-pop",nom:`Royal Pop ${n} · `+(k.t==="cer"?`cadre ${k.cad}, bracelet ${k.br}`:`carbone forgé, bracelet ${k.br}`),prix:k.t==="cer"?160:220,color:k.color,img:`m-${mid}`,parts,dispo:Math.min(...parts.map(g=>g.reduce((a,x)=>a+sq(x),0)))};
+}));
+
 document.getElementById("sync").textContent = DATA.synced;
 
 /* ---------- panier ---------- */
@@ -414,33 +427,38 @@ function renderCart(){
   document.getElementById("sendWa").href=n?wa(orderText()):"#";
 }
 
-/* ---------- Royal Pop : modèles disponibles + bracelet seul ---------- */
-let kt="cer",kpos="12h",kcad="blanc",kbr="noir";
+/* ---------- Royal Pop : choisir sa montre, puis bracelet seul ou montre + bracelet ---------- */
+let kmod=null,kwhat="br",kt="cer",kcad="blanc",kbr="noir";
 const KC={"blanc":"#f2f0ea","noir":"#18181a","bleu ciel":"#9fd3ea","bleu foncé":"#1f2f6b","vert":"#3fbf4f","rouge":"#c4202a","jaune":"#f2d21b"};
-const kitId=()=>(kt==="cer"?`kit-cer-${kpos}-${kcad}-${kbr}`:`kit-cf-${kpos}-${kbr}`).replace(/ /g,"");
+const kitOf=()=>{const m=MODS[kmod];return (kt==="cer"?`kit-cer-${m.pos}-${kcad}-${kbr}`:`kit-cf-${m.pos}-${kbr}`).replace(/ /g,"")};
+const curId=()=>kwhat==="br"?kitOf():`full-${kmod}-${kitOf()}`;
 function kitFix(){
-  const ks=(DATA.kits||[]).filter(k=>k.t===kt&&k.pos===kpos);
+  const m=MODS[kmod], ks=(DATA.kits||[]).filter(k=>k.t===kt&&k.pos===m.pos);
   if(kt==="cer"&&!ks.some(k=>k.cad===kcad))kcad=ks[0].cad;
-  const ok=ks.filter(k=>(kt!=="cer"||k.cad===kcad));
-  if(!ok.some(k=>k.br===kbr&&k.dispo>0)){const f=ok.find(k=>k.dispo>0)||ok[0];kbr=f.br}
+  const ok=ks.filter(k=>kt!=="cer"||k.cad===kcad), av=k=>(P[kwhat==="br"?k.id:`full-${kmod}-${k.id}`]||{}).dispo>0;
+  if(!ok.some(k=>k.br===kbr&&av(k))){const f=ok.find(av)||ok[0];kbr=f.br}
 }
 function rpExtras(){
-  const mods=(DATA.models||[]).map(([id,n,pos])=>{const q=sq(id);return `<div class="mod ${q>0?'':'out'}"><img src="img/m-${id}.jpg" alt="${n}" loading="lazy"><b>${n}</b><small>${q>0?q+' dispo':'Épuisé'} · cadre ${pos==='3h'?'à 3 h':'à midi'}</small></div>`}).join("");
-  kitFix();
-  const ks=(DATA.kits||[]).filter(k=>k.t===kt&&k.pos===kpos);
-  const cads=[...new Set(ks.map(k=>k.cad).filter(Boolean))];
-  const brs=ks.filter(k=>kt!=="cer"||k.cad===kcad);
-  const cur=P[kitId()], q=cart[cur.id]||0;
-  const btn=cur.dispo<=0?`<a class="notify" href="${wa(`Salut ! Préviens-moi quand « ${cur.nom} » est dispo 🙏`)}">Me prévenir</a>`:q?`<div class="mini"><button data-dec="${cur.id}">−</button><span>${q}</span><button data-inc="${cur.id}">+</button></div>`:`<button data-inc="${cur.id}">Ajouter au panier</button>`;
-  return `<div class="rpx"><h3>Modèles disponibles</h3><p class="lead">Chaque Royal Pop est vendue montée avec son cadre et son bracelet. Choisis ta combinaison ci-dessus.</p><div class="mods">${mods}</div></div>
-  <div class="rpx"><h3>Bracelet seul</h3><p class="lead">Tu as déjà ta Royal Pop ? Prends juste le cadre et le bracelet. Choisis la position du cadre selon ta montre : à 3 h pour Lan Ba et Otg Roz, à midi pour les autres.</p>
-  <div class="kitbox">
-    <div class="lbl">Matière</div><div class="opts"><button data-kt="cer" class="${kt==='cer'?'on':''}">Céramique + silicone · 70 €</button><button data-kt="cf" class="${kt==='cf'?'on':''}">Carbone forgé · 110 €</button></div>
-    <div class="lbl">Position du cadre</div><div class="opts"><button data-kpos="12h" class="${kpos==='12h'?'on':''}">À midi</button><button data-kpos="3h" class="${kpos==='3h'?'on':''}">À 3 h</button></div>
-    ${kt==='cer'?`<div class="lbl">Couleur du cadre</div><div class="opts">${cads.map(c=>`<button data-kcad="${c}" class="${c===kcad?'on':''}"><i style="background:${KC[c]}"></i>${c}</button>`).join("")}</div>`:''}
-    <div class="lbl">Couleur du bracelet</div><div class="opts">${brs.map(k=>`<button data-kbr="${k.br}" class="${k.br===kbr?'on':''}" ${k.dispo>0?'':'disabled'}><i style="background:${KC[k.br]}"></i>${k.br}</button>`).join("")}</div>
-    <div class="kitsum"><div><div class="price">${cur.prix} €</div><div style="font-size:11px;color:var(--mute)">${cur.dispo>0?cur.dispo+' dispo':'Épuisé'}</div></div>${btn}</div>
-  </div></div>`;
+  const mods=(DATA.models||[]).map(([id,n,pos])=>{const q=sq(id);return `<button class="mod ${id===kmod?'sel':''} ${q>0?'':'out'}" data-kmod="${id}"><img src="img/m-${id}.jpg" alt="${n}" loading="lazy"><b>${n}</b><small>${q>0?q+' dispo':'Montre épuisée'}</small></button>`}).join("");
+  let box="";
+  if(kmod){
+    kitFix();
+    const m=MODS[kmod], ks=(DATA.kits||[]).filter(k=>k.t===kt&&k.pos===m.pos);
+    const cads=[...new Set(ks.map(k=>k.cad).filter(Boolean))], brs=ks.filter(k=>kt!=="cer"||k.cad===kcad);
+    const pid=k=>kwhat==="br"?k.id:`full-${kmod}-${k.id}`;
+    const cur=P[curId()], q=cart[cur.id]||0;
+    const pb=kt==="cer"?[70,160]:[110,220];
+    const btn=cur.dispo<=0?`<a class="notify" href="${wa(`Salut ! Préviens-moi quand « ${cur.nom} » est dispo 🙏`)}">Me prévenir</a>`:q?`<div class="mini"><button data-dec="${cur.id}">−</button><span>${q}</span><button data-inc="${cur.id}">+</button></div>`:`<button data-inc="${cur.id}">Ajouter au panier</button>`;
+    box=`<div class="kitbox" id="kitbox">
+      <div class="kithead"><img src="img/m-${kmod}.jpg" alt=""><div><b>Royal Pop ${m.n}</b><small>Cadre ${m.pos==='3h'?'à 3 h':'à midi'}</small></div></div>
+      <div class="lbl">Je veux</div><div class="opts"><button data-kwhat="br" class="${kwhat==='br'?'on':''}">Bracelet seul · ${pb[0]} €</button><button data-kwhat="full" class="${kwhat==='full'?'on':''}" ${sq(kmod)>0?'':'disabled'}>Montre + bracelet · ${pb[1]} €</button></div>
+      <div class="lbl">Matière</div><div class="opts"><button data-kt="cer" class="${kt==='cer'?'on':''}">Céramique + silicone</button><button data-kt="cf" class="${kt==='cf'?'on':''}">Carbone forgé</button></div>
+      ${kt==='cer'?`<div class="lbl">Couleur du cadre</div><div class="opts">${cads.map(c=>`<button data-kcad="${c}" class="${c===kcad?'on':''}"><i style="background:${KC[c]}"></i>${c}</button>`).join("")}</div>`:''}
+      <div class="lbl">Couleur du bracelet</div><div class="opts">${brs.map(k=>`<button data-kbr="${k.br}" class="${k.br===kbr?'on':''}" ${(P[pid(k)]||{}).dispo>0?'':'disabled'}><i style="background:${KC[k.br]}"></i>${k.br}</button>`).join("")}</div>
+      <div class="kitsum"><div><div class="price">${cur.prix} €</div><div style="font-size:11px;color:var(--mute)">${cur.dispo>0?cur.dispo+' dispo':'Épuisé'}</div></div>${btn}</div>
+    </div>`;
+  }
+  return `<div class="rpx" id="rpchoose"><h3>Choisis ta Royal Pop</h3><p class="lead">Touche une montre, puis prends le bracelet seul ou la montre avec son bracelet.</p><div class="mods">${mods}</div>${box}</div>`;
 }
 function renderAll(){renderHighlights();renderList();renderCart()}
 
@@ -459,8 +477,8 @@ document.addEventListener("click",e=>{
   const zm=e.target.closest("[data-zoom]");if(zm){const p=P[zm.dataset.zoom];document.getElementById("zimg").innerHTML=visual(p);document.getElementById("zname").textContent=p.nom;document.getElementById("zoom").classList.add("on");return}
   const fb=e.target.closest("[data-fam]");
   if(fb){fam=fb.dataset.fam;renderList();return}
-  const kb=e.target.closest("[data-kt],[data-kpos],[data-kcad],[data-kbr]");
-  if(kb){const d=kb.dataset;if(d.kt)kt=d.kt;if(d.kpos)kpos=d.kpos;if(d.kcad)kcad=d.kcad;if(d.kbr)kbr=d.kbr;renderList();return}
+  const kb=e.target.closest("[data-kmod],[data-kwhat],[data-kt],[data-kcad],[data-kbr]");
+  if(kb&&!kb.disabled){const d=kb.dataset,first=d.kmod&&d.kmod!==kmod;if(d.kmod){kmod=d.kmod;if(sq(kmod)<=0)kwhat="br"}if(d.kwhat)kwhat=d.kwhat;if(d.kt)kt=d.kt;if(d.kcad)kcad=d.kcad;if(d.kbr)kbr=d.kbr;renderList();if(first){const bx=document.getElementById("kitbox");if(bx)bx.scrollIntoView({behavior:"smooth",block:"start"})}return}
   const rf=e.target.closest("[data-rpfam]");
   if(rf){rpfam=rf.dataset.rpfam;renderList();return}
   const inf=e.target.closest("[data-info]");if(inf){openInfo(inf.dataset.info);return}
