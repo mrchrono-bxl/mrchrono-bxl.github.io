@@ -418,7 +418,7 @@ function renderList(){
     }
     items=items.sort(bySales);
     const n=items.filter(p=>p.dispo>0).length;
-    return `<section><div class="sh" data-eyebrow="Collection"><h2>${c.label}</h2><small>${n} modèles disponibles</small></div>${sub}<div class="grid">${items.map(p=>card(p)).join("")}</div></section>`;
+    return `<section${c.id==="royal-pop"?' id="rpchoose"':''}><div class="sh" data-eyebrow="Collection"><h2>${c.label}</h2><small>${n} modèles disponibles</small></div>${sub}<div class="grid">${items.map(p=>card(p)).join("")}</div></section>`;
   }).join("");
 }
 function renderHighlights(){
