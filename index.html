@@ -122,6 +122,7 @@
   .tag{font-size:8.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:5px 7px;background:#151515;color:#fff}
   .tag.bs{background:var(--gold);color:#fff}
   .tag.ok{display:none}
+  .tag.last{background:#c0392b;color:#fff}
   .tag.out{background:#e9e6df;color:#6d675e}
   .card.sold .vis img,.card.sold .vis svg{opacity:.4;filter:grayscale(1)}
   .info{padding:14px 12px 14px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;flex:1}
@@ -387,7 +388,7 @@ const visual=p=>p.img?`<img${p.photo?' class="full"':''} src="img/${p.img}.jpg" 
 function card(p,rank){
   const q=cart[p.id]||0, sold=p.dispo<=0;
   const best=(p.bs||(p.ventes||0)>=2)?`<span class="tag bs">Best-seller</span>`:'';
-  const tag=`<div class="tags">${best}${sold?`<span class="tag out">Épuisé</span>`:`<span class="tag ok">En stock</span>`}</div>`;
+  const tag=`<div class="tags">${best}${sold?`<span class="tag out">Épuisé</span>`:p.dispo===1?`<span class="tag last">Dernière pièce</span>`:`<span class="tag ok">En stock</span>`}</div>`;
   const price=p.opts?`<div class="price ask">Prix selon ton choix</div>`:isBand(p)?`<div style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em">Prix selon ton profil</div>`:p.prix?`<div class="price">${p.prix} €${p.was?` <s style="font-family:Inter;font-weight:500;font-size:12px;color:var(--mute)">${p.was}</s>`:''}</div>${p.info==='whoop'?'<div style="font-size:12px;color:var(--gold);font-weight:600">Abonnement inclus à vie</div>':''}`:`<div class="price ask">Prix en DM</div>`;
   let act;
   if(sold&&p.opts&&(P[p.kit]||{}).dispo>0) act=`<button data-opt="${p.id}">Voir les options</button>`;
@@ -451,7 +452,7 @@ function renderOpt(){
   const model=p.nom.replace("Royal Pop ","").split(" · ")[0], cadT=p.cad, brT=p.br;
   const row=(x,title,desc)=>{const q=cart[x.id]||0,ok=x.dispo>0;
     const ac=!ok?`<a class="notify" href="${wa(`Salut ! Préviens-moi quand « ${x.nom} » est dispo 🙏`)}">Me prévenir</a>`:q?`<div class="mini"><button data-dec="${x.id}">−</button><span>${q}</span><button data-inc="${x.id}">+</button></div>`:`<button data-inc="${x.id}">Ajouter</button>`;
-    return `<div class="ochoice ${ok?'':'off'}"><div><h4>${title}</h4><p>${desc}</p><div class="pr">${x.prix} €</div><p>${ok?x.dispo+' dispo':'Épuisé pour le moment'}</p></div><div class="ac">${ac}</div></div>`};
+    return `<div class="ochoice ${ok?'':'off'}"><div><h4>${title}</h4><p>${desc}</p><div class="pr">${x.prix} €</div><p>${!ok?'Épuisé pour le moment':x.dispo===1?'<b style="color:var(--red)">Dernière pièce disponible</b>':'Disponible'}</p></div><div class="ac">${ac}</div></div>`};
   document.getElementById("otitle").textContent="Royal Pop "+model;
   document.getElementById("obody").innerHTML=`<img class="ohero" src="img/${p.img}.jpg" alt="">
     ${row(p,`Royal Pop ${model} + bracelet ${mat}`,`La montre Royal Pop ${model} (mouvement mécanique à remontage manuel), montée avec son ${cadT} et son ${brT}.`)}
