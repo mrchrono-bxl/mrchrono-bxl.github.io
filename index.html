@@ -237,6 +237,7 @@
   .pl a{color:var(--gold2);text-decoration:none;border-bottom:1px dotted var(--gold)}
   .pl.def{color:#c0392b}
   s.was{font-family:Manrope,sans-serif;font-weight:500;font-size:12px;color:var(--mute)}
+  #roueTop section{margin-top:6px}
   .roue{background:var(--card);border:1px solid var(--line);padding:22px 16px 18px;text-align:center;box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
   .wheelbox{position:relative;width:min(78vw,300px);aspect-ratio:1;margin:0 auto 16px}
   .wheelbox svg{width:100%;height:100%;transform-origin:50% 50%;filter:drop-shadow(0 8px 18px rgba(0,0,0,.25))}
@@ -271,6 +272,7 @@
   
 </header>
 <main>
+  <div id="roueTop"></div>
   <div class="welcome">
     <a class="herolink" id="heroRp" href="#royal-pop" aria-label="Clique ici pour avoir ta Royal Pop"><img class="hero" src="img/hero.jpg" alt="Collection Royal Pop Mr. Chrono" width="1600" height="1073"><div class="herocap"><span>👉 Clique ici pour avoir ta Royal Pop</span></div></a>
     <div class="hi">Bienvenue chez Mr. Chrono</div>
@@ -514,11 +516,12 @@ function renderHighlights(){
   const cur=(location.hash||"").slice(1), show=!CATS.some(c=>c.id===cur);
   const el=document.getElementById("highlights");
   document.querySelector(".welcome").style.display=show?"":"none";
-  if(!show){el.innerHTML="";return}
+  if(!show){el.innerHTML="";document.getElementById("roueTop").innerHTML="";return}
   const top=[...DATA.products].filter(p=>p.cat!=="bracelets").sort((a,b)=>(b.ventes||0)-(a.ventes||0)).slice(0,5);
   const per=CATS.filter(c=>c.id!=="bracelets").map(c=>[c,DATA.products.filter(p=>p.cat===c.id).sort(bySales)[0]]).filter(x=>x[1]);
   const promos=DATA.products.filter(p=>(p.defaut||p.promo)&&p.dispo>0).sort((a,b)=>(eligible(b)-eligible(a))||((b.defaut?1:0)-(a.defaut?1:0)));
-  el.innerHTML=roueSection()+`<section id="promos"><div class="sh" data-eyebrow="Promos"><h2>Les bonnes affaires</h2><small>Tourne la roue : jusqu'à −20 % sur la sélection, −40 % sur les défauts</small></div><div class="grid">${promos.map(p=>card(p)).join("")}</div></section><section id="top"><div class="sh" data-eyebrow="Les plus demandées"><h2>Top 5 du moment</h2><small>Toutes catégories</small></div><div class="top5">${top.map((p,i)=>card(p,i+1)).join("")}</div></section>
+  document.getElementById("roueTop").innerHTML=roueSection();
+  el.innerHTML=`<section id="promos"><div class="sh" data-eyebrow="Promos"><h2>Les bonnes affaires</h2><small>Tourne la roue : jusqu'à −20 % sur la sélection, −40 % sur les défauts</small></div><div class="grid">${promos.map(p=>card(p)).join("")}</div></section><section id="top"><div class="sh" data-eyebrow="Les plus demandées"><h2>Top 5 du moment</h2><small>Toutes catégories</small></div><div class="top5">${top.map((p,i)=>card(p,i+1)).join("")}</div></section>
   <section><div class="sh" data-eyebrow="Sélection"><h2>Best-seller par catégorie</h2></div><div class="catbest">${per.map(([c,p])=>`<a class="cb" href="#${c.id}"><div class="im">${visual(p)}</div><div class="lb"><small>${c.label}</small><div>${p.nom}</div><b>${p.prix?p.prix+' €':'Prix en DM'}</b></div></a>`).join("")}</div></section>`;
 }
 function renderCart(){
