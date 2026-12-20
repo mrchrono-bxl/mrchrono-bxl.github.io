@@ -336,7 +336,7 @@ DATA.products.forEach(p=>{if(p.parts&&DATA.stock)p.dispo=Math.min(...p.parts.map
 /* ---------- Promos & roulette (bloc séparé : ne pas écraser lors de la synchro du stock) ----------
    Défauts : mettre à jour "dispo" à la main ou lors de la synchro (ids gs-r22-defaut, gs-r25-defaut, gs-r27-defaut dans l'appli). */
 const PROMO={
-  roue:[10,15,20], poids:[50,35,15],
+  roue:[10,15,20,40], poids:[50,30,15,5],
   invendus:["gs-r06","gs-r08","gs-r09","gs-r17","gs-r24","gs-r28","gs-r30","gs-r31","gs-r33","gs-r34","gs-r35","gs-r36","gs-r37","gs-r39","gs-r40","gs-r41","gs-r42"],
   defauts:[
     {id:"gs-r22-defaut",base:"gs-r22",nom:"AP · Acier, bracelet blanc · défaut aiguilles",dispo:2},
@@ -348,7 +348,7 @@ PROMO.defauts.forEach(d=>{const b=DATA.products.find(p=>p.id===d.base);if(!b)ret
 DATA.products.forEach(p=>{if(PROMO.invendus.includes(p.id))p.promo=true});
 let spin=null;try{spin=JSON.parse(localStorage.getItem("mrchrono-roue")||"null");if(spin&&!spin.tel)spin=null}catch(e){}
 const promoPrice=p=>Math.round(p.prix*(1-spin.pct/100));
-const SEGS=[10,20,10,15,10,15];
+const SEGS=[10,15,20,10,40,10,15,20];const SA=360/SEGS.length;
 /* Résultat lié au numéro : même numéro = même résultat, rejouer ne sert à rien */
 const SEL="mrchrono-roue-2026";
 function h32(str){let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
@@ -356,14 +356,14 @@ function normTel(v){let d=(v||"").replace(/\D/g,"");if(d.startsWith("00"))d=d.sl
 const telAff=d=>d.startsWith("32")?"0"+d.slice(2).replace(/(\d{3})(\d{2})(\d{2})(\d{2})$/,"$1 $2 $3 $4"):"+"+d;
 function wheelSvg(){
   const pt=(a,r)=>{const t=a*Math.PI/180;return `${(100+r*Math.sin(t)).toFixed(2)},${(100-r*Math.cos(t)).toFixed(2)}`};
-  const col=v=>v===20?"#e8462a":v===15?"#a8873f":"#151515";
-  const segs=SEGS.map((v,i)=>{const a=i*60,m=a+30;const [lx,ly]=pt(m,62).split(",");
-    return `<path d="M100,100 L${pt(a,94)} A94,94 0 0,1 ${pt(a+60,94)} Z" fill="${col(v)}" stroke="#fff" stroke-width="1.5"/><text x="${lx}" y="${ly}" transform="rotate(${m} ${lx} ${ly})" fill="#fff" font-family="Manrope,sans-serif" font-weight="800" font-size="17" text-anchor="middle" dominant-baseline="middle">−${v}%</text>`}).join("");
+  const col=v=>v===40?"#6b2fb5":v===20?"#e8462a":v===15?"#a8873f":"#151515";
+  const segs=SEGS.map((v,i)=>{const a=i*SA,m=a+SA/2;const [lx,ly]=pt(m,62).split(",");
+    return `<path d="M100,100 L${pt(a,94)} A94,94 0 0,1 ${pt(a+SA,94)} Z" fill="${col(v)}" stroke="#fff" stroke-width="1.5"/><text x="${lx}" y="${ly}" transform="rotate(${m} ${lx} ${ly})" fill="#fff" font-family="Manrope,sans-serif" font-weight="800" font-size="15" text-anchor="middle" dominant-baseline="middle">−${v}%</text>`}).join("");
   return `<svg id="wheel" viewBox="0 0 200 200" style="transform:rotate(${spin?spin.rot:0}deg)"><circle cx="100" cy="100" r="98" fill="#a8873f"/>${segs}<circle cx="100" cy="100" r="18" fill="#fff" stroke="#a8873f" stroke-width="3"/><text x="100" y="101" font-family="Cormorant Garamond,serif" font-weight="700" font-size="13" text-anchor="middle" dominant-baseline="middle" fill="#151515">MC</text></svg>`;
 }
 function roueSection(){
   const n=DATA.products.filter(p=>p.promo&&p.dispo>0).length;
-  const txt=spin?`🎉 Tu as gagné <b>−${spin.pct} %</b> sur les modèles marqués 🎰.<br>La réduction est déjà appliquée dans le catalogue et ton panier.<br><span class="code">Code : ${spin.code}</span><br><small style="color:var(--mute)">Lié au numéro ${telAff(spin.tel)}</small>`:`Tourne la roue et gagne <b>−10 %, −15 % ou −20 %</b> sur une sélection de ${n} modèles G-Shock.`;
+  const txt=spin?`🎉 Tu as gagné <b>−${spin.pct} %</b> sur les modèles marqués 🎰.<br>La réduction est déjà appliquée dans le catalogue et ton panier.<br><span class="code">Code : ${spin.code}</span><br><small style="color:var(--mute)">Lié au numéro ${telAff(spin.tel)}</small>`:`Tourne la roue et gagne <b>−10 %, −15 %, −20 % ou même −40 %</b> sur une sélection de ${n} modèles G-Shock.`;
   return `<section id="roue"><div class="sh" data-eyebrow="Jeu Mr. Chrono"><h2>La roue des promos</h2><small>Une seule partie par personne</small></div><div class="roue"><div class="wheelbox"><div class="ptr"></div>${wheelSvg()}</div><div class="rtxt">${txt}</div>${spin?'':'<label class="rtel">Ton numéro WhatsApp<input id="rtel" type="tel" inputmode="tel" placeholder="04xx xx xx xx" autocomplete="tel"></label><div class="rerr" id="rerr"></div>'}<button id="spinBtn" ${spin?'disabled':''}>${spin?'Déjà joué':'Tourner la roue'}</button><div class="rnote">Valable sur les G-Shock marquées 🎰, dans la limite du stock. Ton code est ajouté automatiquement à ta commande WhatsApp ou Snapchat. Une seule partie par numéro : le résultat est lié à ton numéro WhatsApp, rejouer donne toujours le même résultat. La commande doit venir de ce numéro.</div></div></section>`;
 }
 function doSpin(){
@@ -373,7 +373,7 @@ function doSpin(){
   const hv=h32(tel+SEL),r=hv%100;let acc=0,pct=PROMO.roue[0];
   for(let i=0;i<PROMO.roue.length;i++){acc+=PROMO.poids[i];if(r<acc){pct=PROMO.roue[i];break}}
   const idx=SEGS.map((v,i)=>v===pct?i:-1).filter(i=>i>=0),si=idx[(hv>>>8)%idx.length];
-  const rot=360*6+(360-(si*60+30))+(((hv>>>16)%36)-18);
+  const rot=360*6+(360-(si*SA+SA/2))+(((hv>>>16)%28)-14);
   const w=document.getElementById("wheel");w.style.transition="transform 4.3s cubic-bezier(.17,.67,.12,1)";w.style.transform=`rotate(${rot}deg)`;
   document.getElementById("spinBtn").disabled=true;
   track("roue-jouee","Roue jouée");
@@ -457,7 +457,7 @@ function card(p,rank){
   const tag=`<div class="tags">${p.defaut?'<span class="tag pr">−40 %</span>':p.promo?`<span class="tag pr">🎰 ${spin?'−'+spin.pct+' %':'Promo'}</span>`:''}${best}${sold?`<span class="tag out">Épuisé</span>`:p.dispo===1?`<span class="tag last">Dernière pièce</span>`:`<span class="tag ok">En stock</span>`}</div>`;
   const price=p.opts?`<div class="price ask">Prix selon ton choix</div>`:isBand(p)?`<div style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em">Prix selon ton profil</div>`:p.prix?`<div class="price">${p.prix} €${p.was?` <s style="font-family:Inter;font-weight:500;font-size:12px;color:var(--mute)">${p.was}</s>`:''}</div>${p.info==='whoop'?'<div style="font-size:12px;color:var(--gold);font-weight:600">Abonnement inclus à vie</div>':''}`:`<div class="price ask">Prix en DM</div>`;
   let price2=price;
-  if(p.promo&&p.prix)price2=spin?`<div class="price">${promoPrice(p)} € <s class="was">${p.prix} €</s></div><div class="pl">🎰 Roue : −${spin.pct} % appliqué</div>`:`<div class="price">${p.prix} €</div><div class="pl"><a href="#roue">🎰 Jusqu'à −20 % avec la roue</a></div>`;
+  if(p.promo&&p.prix)price2=spin?`<div class="price">${promoPrice(p)} € <s class="was">${p.prix} €</s></div><div class="pl">🎰 Roue : −${spin.pct} % appliqué</div>`:`<div class="price">${p.prix} €</div><div class="pl"><a href="#roue">🎰 Jusqu'à −40 % avec la roue</a></div>`;
   if(p.defaut)price2+=`<div class="pl def">Petit défaut aux aiguilles</div>`;
   let act;
   if(sold&&p.opts&&(P[p.kit]||{}).dispo>0) act=`<button data-opt="${p.id}">Voir les options</button>`;
@@ -499,7 +499,7 @@ function renderHighlights(){
   const top=[...DATA.products].filter(p=>p.cat!=="bracelets").sort((a,b)=>(b.ventes||0)-(a.ventes||0)).slice(0,5);
   const per=CATS.filter(c=>c.id!=="bracelets").map(c=>[c,DATA.products.filter(p=>p.cat===c.id).sort(bySales)[0]]).filter(x=>x[1]);
   const promos=DATA.products.filter(p=>(p.defaut||p.promo)&&p.dispo>0).sort((a,b)=>(b.defaut?1:0)-(a.defaut?1:0));
-  el.innerHTML=roueSection()+`<section id="promos"><div class="sh" data-eyebrow="Promos"><h2>Les bonnes affaires</h2><small>−40 % sur les défauts · jusqu'à −20 % avec la roue</small></div><div class="grid">${promos.map(p=>card(p)).join("")}</div></section><section id="top"><div class="sh" data-eyebrow="Les plus demandées"><h2>Top 5 du moment</h2><small>Toutes catégories</small></div><div class="top5">${top.map((p,i)=>card(p,i+1)).join("")}</div></section>
+  el.innerHTML=roueSection()+`<section id="promos"><div class="sh" data-eyebrow="Promos"><h2>Les bonnes affaires</h2><small>−40 % sur les défauts · jusqu'à −40 % avec la roue</small></div><div class="grid">${promos.map(p=>card(p)).join("")}</div></section><section id="top"><div class="sh" data-eyebrow="Les plus demandées"><h2>Top 5 du moment</h2><small>Toutes catégories</small></div><div class="top5">${top.map((p,i)=>card(p,i+1)).join("")}</div></section>
   <section><div class="sh" data-eyebrow="Sélection"><h2>Best-seller par catégorie</h2></div><div class="catbest">${per.map(([c,p])=>`<a class="cb" href="#${c.id}"><div class="im">${visual(p)}</div><div class="lb"><small>${c.label}</small><div>${p.nom}</div><b>${p.prix?p.prix+' €':'Prix en DM'}</b></div></a>`).join("")}</div></section>`;
 }
 function renderCart(){
