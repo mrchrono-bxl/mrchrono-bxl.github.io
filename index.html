@@ -359,7 +359,7 @@ const PROMO={
     {id:"gs-r27-defaut",base:"gs-r27",nom:"AP · Bleu glacier · défaut aiguilles multicolores",dispo:2}
   ]
 };
-PROMO.defauts.forEach(d=>{const b=DATA.products.find(p=>p.id===d.base);if(!b)return;DATA.products.push({...b,id:d.id,nom:d.nom,dispo:d.dispo,prix:b.prix,defaut:true,ventes:0,bs:false,ordre:0.5})});
+PROMO.defauts.forEach(d=>{const b=DATA.products.find(p=>p.id===d.base);if(!b)return;DATA.products.push({...b,id:d.id,nom:d.nom,dispo:d.dispo,prix:b.prix,defaut:true,ventes:0,bs:false})});
 DATA.products.forEach(p=>{if(PROMO.invendus.includes(p.id))p.promo=true});
 let spin=null;try{spin=JSON.parse(localStorage.getItem("mrchrono-roue")||"null");if(spin&&!spin.tel)spin=null}catch(e){}
 const promoPrice=p=>Math.round(p.prix*(1-spin.pct/100));
@@ -487,7 +487,7 @@ function card(p,rank){
   else act=p.opts?`<button data-opt="${p.id}">Voir les options</button>`:p.info==='whoop'?`<button data-info="${p.id}">Réserver la mienne</button>`:isBand(p)?`<button data-band="${p.id}">Ajouter bracelet personnalisé</button>`:`<button data-inc="${p.id}">Ajouter au panier</button>`;
   return `<div class="card ${sold?'sold':''}"><div class="vis ${p.img?'ph':''}" style="--glow:${(p.color||'#2a2a31')}40">${tag}${rank?`<span class="rank">${rank}</span>`:''}${visual(p)}</div><div class="info"><div class="name">${p.nom}</div>${price2}<div class="add">${act}</div></div></div>`;
 }
-const FAMS=[{id:"all",label:"Tout"},{id:"PROMO",label:"🎰 Promos"},{id:"GA",label:"GA"},{id:"GBM",label:"GBM"},{id:"GMS",label:"GMS"},{id:"GBD",label:"GBD"},{id:"AP",label:"AP"},{id:"UM",label:"Utility Metal"},{id:"FM",label:"Full Metal"}];
+const FAMS=[{id:"all",label:"Tout"},{id:"GA",label:"GA"},{id:"GBM",label:"GBM"},{id:"GMS",label:"GMS"},{id:"GBD",label:"GBD"},{id:"AP",label:"AP"},{id:"UM",label:"Utility Metal"},{id:"FM",label:"Full Metal"}];
 let fam="all", rpfam="all";
 const RPFAMS=[{id:"all",label:"Tout"},{id:"CER",label:"Céramique"},{id:"CF",label:"Carbone forgé"}];
 const bySales=(a,b)=>((b.dispo>0)-(a.dispo>0))||((b.ventes||0)-(a.ventes||0));
@@ -496,7 +496,7 @@ function renderList(){
   document.getElementById("tabs").innerHTML=[{id:"tout",label:"Tout"},...CATS].map(c=>`<a href="#${c.id}" class="${c.id===valid?'on':''}">${c.label}</a>`).join("");
   const cats=valid==="tout"?CATS:CATS.filter(c=>c.id===valid);
   document.getElementById("list").innerHTML=cats.map(c=>{
-    let items=DATA.products.filter(p=>p.cat===c.id);
+    let items=DATA.products.filter(p=>p.cat===c.id&&!p.defaut); /* défauts : visibles seulement sur la page résultat de la roue (−40 %) */
     let sub="";
     if(c.id==="g-shock"){
       const fams=FAMS.filter(f=>f.id==="all"||(f.id==="PROMO"?items.some(p=>p.promo||p.defaut):items.some(p=>p.fam===f.id)));
@@ -517,11 +517,10 @@ function renderHighlights(){
   const el=document.getElementById("highlights");
   document.querySelector(".welcome").style.display=show?"":"none";
   if(!show){el.innerHTML="";document.getElementById("roueTop").innerHTML="";return}
-  const top=[...DATA.products].filter(p=>p.cat!=="bracelets").sort((a,b)=>(b.ventes||0)-(a.ventes||0)).slice(0,5);
-  const per=CATS.filter(c=>c.id!=="bracelets").map(c=>[c,DATA.products.filter(p=>p.cat===c.id).sort(bySales)[0]]).filter(x=>x[1]);
-  const promos=DATA.products.filter(p=>(p.defaut||p.promo)&&p.dispo>0).sort((a,b)=>(eligible(b)-eligible(a))||((b.defaut?1:0)-(a.defaut?1:0)));
+  const top=[...DATA.products].filter(p=>p.cat!=="bracelets"&&!p.defaut).sort((a,b)=>(b.ventes||0)-(a.ventes||0)).slice(0,5);
+  const per=CATS.filter(c=>c.id!=="bracelets").map(c=>[c,DATA.products.filter(p=>p.cat===c.id&&!p.defaut).sort(bySales)[0]]).filter(x=>x[1]);
   document.getElementById("roueTop").innerHTML=roueSection();
-  el.innerHTML=`<section id="promos"><div class="sh" data-eyebrow="Promos"><h2>Les bonnes affaires</h2><small>Tourne la roue : jusqu'à −20 % sur la sélection, −40 % sur les défauts</small></div><div class="grid">${promos.map(p=>card(p)).join("")}</div></section><section id="top"><div class="sh" data-eyebrow="Les plus demandées"><h2>Top 5 du moment</h2><small>Toutes catégories</small></div><div class="top5">${top.map((p,i)=>card(p,i+1)).join("")}</div></section>
+  el.innerHTML=`<section id="top"><div class="sh" data-eyebrow="Les plus demandées"><h2>Top 5 du moment</h2><small>Toutes catégories</small></div><div class="top5">${top.map((p,i)=>card(p,i+1)).join("")}</div></section>
   <section><div class="sh" data-eyebrow="Sélection"><h2>Best-seller par catégorie</h2></div><div class="catbest">${per.map(([c,p])=>`<a class="cb" href="#${c.id}"><div class="im">${visual(p)}</div><div class="lb"><small>${c.label}</small><div>${p.nom}</div><b>${p.prix?p.prix+' €':'Prix en DM'}</b></div></a>`).join("")}</div></section>`;
 }
 function renderCart(){
