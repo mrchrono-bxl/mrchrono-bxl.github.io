@@ -261,6 +261,8 @@
   #wonPage .wbot{padding:0 16px}
   .wgo,.seewon{background:#151515;color:#fff;padding:13px 20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;width:100%}
   .seewon{width:auto;margin-top:12px;background:var(--gold2)}
+  #cartWrap .sheet-bg{z-index:65}
+  #cartWrap .sheet{z-index:66}
   #spinBtn{background:#151515;color:#fff;padding:13px 26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
   #spinBtn:disabled{background:#bdb7ab;cursor:default}
   .rnote{font-size:12px;color:var(--mute);margin-top:12px;line-height:1.45}
@@ -590,7 +592,7 @@ document.addEventListener("click",e=>{
   const si=e.target.closest("[data-sinc]"),sd=e.target.closest("[data-sdec]");
   if(si||sd){const id=(si||sd).dataset[si?"sinc":"sdec"];setQty(id,(cart[id]||0)+(si?1:-1));suggest();return}
   const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]");
-  if(inc){setQty(inc.dataset.inc,(cart[inc.dataset.inc]||0)+1)}
+  if(inc){const id=inc.dataset.inc,before=cart[id]||0;setQty(id,before+1);if((cart[id]||0)>before&&!inc.closest("#cartWrap"))document.getElementById("cartWrap").classList.add("open")} /* panier ouvert à chaque ajout */
   if(dec){setQty(dec.dataset.dec,(cart[dec.dataset.dec]||0)-1)}
 });
 const wrap=document.getElementById("cartWrap");
