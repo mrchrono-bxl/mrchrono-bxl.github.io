@@ -363,6 +363,8 @@ PROMO.defauts.forEach(d=>{const b=DATA.products.find(p=>p.id===d.base);if(!b)ret
 DATA.products.forEach(p=>{if(PROMO.invendus.includes(p.id))p.promo=true});
 let spin=null;try{spin=JSON.parse(localStorage.getItem("mrchrono-roue")||"null");if(spin&&!spin.tel)spin=null}catch(e){}
 const promoPrice=p=>Math.floor(p.prix*(100-spin.pct)/100+1e-9); /* arrondi vers le bas */
+const arrondi=p=>{const x=p.prix*(100-spin.pct)/100;return Math.round((x-promoPrice(p))*100)/100};
+const eur=v=>v.toFixed(2).replace(".",",")+" €";
 /* −10/−15/−20 % : sélection d'invendus ; −40 % (case violette) : uniquement les montres à défaut d'aiguilles */
 const eligible=p=>!!spin&&!!p.prix&&((spin.pct===40&&p.defaut)||(spin.pct<40&&p.promo));
 const SEGS=[10,15,20,10,40,10,15,20];const SA=360/SEGS.length;
@@ -380,7 +382,7 @@ function wheelSvg(){
 }
 function roueSection(){
   const n=DATA.products.filter(p=>p.promo&&p.dispo>0).length;
-  const txt=spin?`🎉 Tu as gagné <b>−${spin.pct} %</b> ${spin.pct===40?"sur les montres à défaut d\'aiguilles":"sur les modèles marqués 🎰"}.<br>La réduction est déjà appliquée dans le catalogue et ton panier.<br><button class="seewon" data-openwon>Voir mes montres en promo</button><br><span class="code">Code : ${spin.code}</span><br><small style="color:var(--mute)">Lié au numéro ${telAff(spin.tel)}</small>`:`Tourne la roue et gagne <b>−10 %, −15 % ou −20 %</b> sur une sélection de ${n} modèles G-Shock, ou <b>−40 %</b> sur les montres à petit défaut d\'aiguilles si tu tombes sur la case violette.`;
+  const txt=spin?`🎉 Tu as gagné <b>−${spin.pct} %</b> ${spin.pct===40?"sur les montres à défaut d\'aiguilles":"sur les modèles marqués 🎰"}.<br>La réduction est déjà appliquée dans le catalogue et ton panier, et on arrondit les prix à l'euro du dessous pour toi 🎁<br><button class="seewon" data-openwon>Voir mes montres en promo</button><br><span class="code">Code : ${spin.code}</span><br><small style="color:var(--mute)">Lié au numéro ${telAff(spin.tel)}</small>`:`Tourne la roue et gagne <b>−10 %, −15 % ou −20 %</b> sur une sélection de ${n} modèles G-Shock, ou <b>−40 %</b> sur les montres à petit défaut d\'aiguilles si tu tombes sur la case violette.`;
   return `<section id="roue"><div class="sh" data-eyebrow="Jeu Mr. Chrono"><h2>La roue des promos</h2><small>Une seule partie par personne</small></div><div class="roue"><div class="wheelbox"><div class="ptr"></div>${wheelSvg()}</div><div class="rtxt">${txt}</div>${spin?'':'<label class="rtel">Ton numéro WhatsApp<input id="rtel" type="tel" inputmode="tel" placeholder="04xx xx xx xx" autocomplete="tel"></label><div class="rerr" id="rerr"></div>'}<button id="spinBtn" ${spin?'disabled':''}>${spin?'Déjà joué':'Tourner la roue'}</button><div class="rnote">Valable sur les G-Shock marquées 🎰, dans la limite du stock. Ton code est ajouté automatiquement à ta commande WhatsApp ou Snapchat. Une seule partie par numéro : le résultat est lié à ton numéro WhatsApp, rejouer donne toujours le même résultat. La commande doit venir de ce numéro.</div></div></section>`;
 }
 function doSpin(){
@@ -475,7 +477,7 @@ function card(p,rank){
   const price=p.opts?`<div class="price ask">Prix selon ton choix</div>`:isBand(p)?`<div style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em">Prix selon ton profil</div>`:p.prix?`<div class="price">${p.prix} €${p.was?` <s style="font-family:Inter;font-weight:500;font-size:12px;color:var(--mute)">${p.was}</s>`:''}</div>${p.info==='whoop'?'<div style="font-size:12px;color:var(--gold);font-weight:600">Abonnement inclus à vie</div>':''}`:`<div class="price ask">Prix en DM</div>`;
   let price2=price;
   if((p.promo||p.defaut)&&p.prix){
-    if(eligible(p))price2=`<div class="price">${promoPrice(p)} € <s class="was">${p.prix} €</s></div><div class="pl">🎰 Roue : −${spin.pct} % appliqué</div>`;
+    if(eligible(p))price2=`<div class="price">${promoPrice(p)} € <s class="was">${p.prix} €</s></div><div class="pl">🎰 Roue : −${spin.pct} % appliqué</div>${arrondi(p)>0?`<div class="pl">🎁 Arrondi à l'euro du dessous : ${eur(arrondi(p))} offerts</div>`:''}`;
     else if(spin)price2=`<div class="price">${p.prix} €</div>`;
     else price2=`<div class="price">${p.prix} €</div><div class="pl"><a href="#roue">${p.defaut?'🎰 −40 % avec la case violette':"🎰 Jusqu'à −20 % avec la roue"}</a></div>`;
   }
@@ -556,7 +558,7 @@ function renderWon(){
   if(!wonOpen||!spin){if(el)el.classList.remove("on");document.body.style.overflow="";return}
   if(!el){el=document.createElement("div");el.id="wonPage";document.body.appendChild(el)}
   const items=DATA.products.filter(p=>eligible(p)&&p.dispo>0).sort(bySales);
-  el.innerHTML=`<div class="wtop"><button class="wx" data-closewon aria-label="Fermer">✕</button><div class="whi">Résultat de la roue</div><h2>🎉 −${spin.pct} % pour toi</h2><p>${spin.pct===40?"Sur les montres à petit défaut d'aiguilles":"Sur cette sélection de G-Shock"}, prix déjà réduits. Ajoute au panier et envoie ta commande depuis le numéro <b>${telAff(spin.tel)}</b>.</p><div class="code">Code : ${spin.code}</div></div><div class="grid">${items.length?items.map(p=>card(p)).join(""):'<p style="padding:20px;text-align:center;color:var(--mute)">Plus de stock sur ces modèles pour le moment.</p>'}</div><div class="wbot"><button data-closewon class="wgo">${count()?"Voir le catalogue · panier ("+count()+")":"Voir tout le catalogue"}</button></div>`;
+  el.innerHTML=`<div class="wtop"><button class="wx" data-closewon aria-label="Fermer">✕</button><div class="whi">Résultat de la roue</div><h2>🎉 −${spin.pct} % pour toi</h2><p>${spin.pct===40?"Sur les montres à petit défaut d'aiguilles":"Sur cette sélection de G-Shock"}, prix déjà réduits et <b>arrondis à l'euro du dessous</b>, cadeau de Mr. Chrono 🎁. Ajoute au panier et envoie ta commande depuis le numéro <b>${telAff(spin.tel)}</b>.</p><div class="code">Code : ${spin.code}</div></div><div class="grid">${items.length?items.map(p=>card(p)).join(""):'<p style="padding:20px;text-align:center;color:var(--mute)">Plus de stock sur ces modèles pour le moment.</p>'}</div><div class="wbot"><button data-closewon class="wgo">${count()?"Voir le catalogue · panier ("+count()+")":"Voir tout le catalogue"}</button></div>`;
   el.classList.add("on");document.body.style.overflow="hidden";
 }
 function renderAll(){renderHighlights();renderList();renderCart();renderOpt();renderWon()}
