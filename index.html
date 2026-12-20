@@ -247,6 +247,19 @@
   .rtel{display:flex;flex-direction:column;gap:6px;max-width:300px;margin:0 auto 12px;text-align:left;font-size:12px;font-weight:600;color:var(--mute);letter-spacing:.06em}
   .rtel input{padding:12px;border:1px solid var(--line);background:#fff;font-size:16px;letter-spacing:.04em}
   .rerr{color:#c0392b;font-size:12.5px;min-height:16px;margin-bottom:8px}
+  #wonPage{position:fixed;inset:0;z-index:60;background:var(--bg);overflow-y:auto;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);padding-bottom:110px}
+  #wonPage.on{transform:none}
+  #wonPage .wtop{position:relative;text-align:center;padding:34px 20px 18px;background:#151515;color:#fff}
+  #wonPage .whi{font-size:10px;font-weight:600;letter-spacing:.34em;text-transform:uppercase;color:#d9bd77}
+  #wonPage h2{font-family:var(--serif);font-size:38px;font-weight:600;margin:8px 0}
+  #wonPage p{font-size:14px;line-height:1.5;color:#ddd;max-width:420px;margin:0 auto}
+  #wonPage p b{color:#f3d98b}
+  #wonPage .code{display:inline-block;margin-top:12px;padding:5px 12px;border:1px dashed #d9bd77;font-weight:700;letter-spacing:.08em;font-size:13px}
+  #wonPage .wx{position:absolute;right:12px;top:12px;color:#fff;font-size:20px;width:38px;height:38px}
+  #wonPage .grid{padding:16px}
+  #wonPage .wbot{padding:0 16px}
+  .wgo,.seewon{background:#151515;color:#fff;padding:13px 20px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;width:100%}
+  .seewon{width:auto;margin-top:12px;background:var(--gold2)}
   #spinBtn{background:#151515;color:#fff;padding:13px 26px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;font-size:12px}
   #spinBtn:disabled{background:#bdb7ab;cursor:default}
   .rnote{font-size:12px;color:var(--mute);margin-top:12px;line-height:1.45}
@@ -344,10 +357,12 @@ const PROMO={
     {id:"gs-r27-defaut",base:"gs-r27",nom:"AP · Bleu glacier · défaut aiguilles multicolores",dispo:2}
   ]
 };
-PROMO.defauts.forEach(d=>{const b=DATA.products.find(p=>p.id===d.base);if(!b)return;DATA.products.push({...b,id:d.id,nom:d.nom,dispo:d.dispo,prix:Math.round(b.prix*0.6),was:b.prix+" €",defaut:true,ventes:0,bs:false,ordre:0.5})});
+PROMO.defauts.forEach(d=>{const b=DATA.products.find(p=>p.id===d.base);if(!b)return;DATA.products.push({...b,id:d.id,nom:d.nom,dispo:d.dispo,prix:b.prix,defaut:true,ventes:0,bs:false,ordre:0.5})});
 DATA.products.forEach(p=>{if(PROMO.invendus.includes(p.id))p.promo=true});
 let spin=null;try{spin=JSON.parse(localStorage.getItem("mrchrono-roue")||"null");if(spin&&!spin.tel)spin=null}catch(e){}
 const promoPrice=p=>Math.round(p.prix*(1-spin.pct/100));
+/* −10/−15/−20 % : sélection d'invendus ; −40 % (case violette) : uniquement les montres à défaut d'aiguilles */
+const eligible=p=>!!spin&&!!p.prix&&((spin.pct===40&&p.defaut)||(spin.pct<40&&p.promo));
 const SEGS=[10,15,20,10,40,10,15,20];const SA=360/SEGS.length;
 /* Résultat lié au numéro : même numéro = même résultat, rejouer ne sert à rien */
 const SEL="mrchrono-roue-2026";
@@ -363,7 +378,7 @@ function wheelSvg(){
 }
 function roueSection(){
   const n=DATA.products.filter(p=>p.promo&&p.dispo>0).length;
-  const txt=spin?`🎉 Tu as gagné <b>−${spin.pct} %</b> sur les modèles marqués 🎰.<br>La réduction est déjà appliquée dans le catalogue et ton panier.<br><span class="code">Code : ${spin.code}</span><br><small style="color:var(--mute)">Lié au numéro ${telAff(spin.tel)}</small>`:`Tourne la roue et gagne <b>−10 %, −15 %, −20 % ou même −40 %</b> sur une sélection de ${n} modèles G-Shock.`;
+  const txt=spin?`🎉 Tu as gagné <b>−${spin.pct} %</b> ${spin.pct===40?"sur les montres à défaut d\'aiguilles":"sur les modèles marqués 🎰"}.<br>La réduction est déjà appliquée dans le catalogue et ton panier.<br><button class="seewon" data-openwon>Voir mes montres en promo</button><br><span class="code">Code : ${spin.code}</span><br><small style="color:var(--mute)">Lié au numéro ${telAff(spin.tel)}</small>`:`Tourne la roue et gagne <b>−10 %, −15 % ou −20 %</b> sur une sélection de ${n} modèles G-Shock, ou <b>−40 %</b> sur les montres à petit défaut d\'aiguilles si tu tombes sur la case violette.`;
   return `<section id="roue"><div class="sh" data-eyebrow="Jeu Mr. Chrono"><h2>La roue des promos</h2><small>Une seule partie par personne</small></div><div class="roue"><div class="wheelbox"><div class="ptr"></div>${wheelSvg()}</div><div class="rtxt">${txt}</div>${spin?'':'<label class="rtel">Ton numéro WhatsApp<input id="rtel" type="tel" inputmode="tel" placeholder="04xx xx xx xx" autocomplete="tel"></label><div class="rerr" id="rerr"></div>'}<button id="spinBtn" ${spin?'disabled':''}>${spin?'Déjà joué':'Tourner la roue'}</button><div class="rnote">Valable sur les G-Shock marquées 🎰, dans la limite du stock. Ton code est ajouté automatiquement à ta commande WhatsApp ou Snapchat. Une seule partie par numéro : le résultat est lié à ton numéro WhatsApp, rejouer donne toujours le même résultat. La commande doit venir de ce numéro.</div></div></section>`;
 }
 function doSpin(){
@@ -377,7 +392,7 @@ function doSpin(){
   const w=document.getElementById("wheel");w.style.transition="transform 4.3s cubic-bezier(.17,.67,.12,1)";w.style.transform=`rotate(${rot}deg)`;
   document.getElementById("spinBtn").disabled=true;
   track("roue-jouee","Roue jouée");
-  setTimeout(()=>{spin={pct,tel,code:"R"+pct+"-"+(h32(SEL+tel)%46656).toString(36).toUpperCase().padStart(3,"0"),rot:rot%360,t:Date.now()};const ti=document.getElementById("tel");if(ti&&!ti.value)ti.value=telAff(tel);try{localStorage.setItem("mrchrono-roue",JSON.stringify(spin))}catch(_){}track("roue/"+pct,"Roue gagnée −"+pct+" %");renderAll();toast(`🎉 Bravo ! −${pct} % sur les modèles 🎰`);document.getElementById("roue")?.scrollIntoView({behavior:"smooth",block:"center"})},4500);
+  setTimeout(()=>{spin={pct,tel,code:"R"+pct+"-"+(h32(SEL+tel)%46656).toString(36).toUpperCase().padStart(3,"0"),rot:rot%360,t:Date.now()};const ti=document.getElementById("tel");if(ti&&!ti.value)ti.value=telAff(tel);try{localStorage.setItem("mrchrono-roue",JSON.stringify(spin))}catch(_){}track("roue/"+pct,"Roue gagnée −"+pct+" %");wonOpen=true;renderAll();document.getElementById("wonPage").scrollTop=0},4500);
 }
 DATA.products = DATA.products.filter(p=>p.img); /* seuls les produits avec photo s'affichent */
 const WHATSAPP = "32451018695";
@@ -408,7 +423,7 @@ function orderText(){
   const lines=Object.entries(cart).map(([id,q])=>`• ${q} × ${P[id].nom}${priceOf(P[id])?` (${priceOf(P[id])} €)`:''}`);
   const bandInfo=Object.keys(cart).some(id=>isBand(P[id]))?`\nClient Whoop Mr. Chrono : ${hasWhoop()?'Whoop dans cette commande':(client==='oui'?'oui':'non')}`:'';
   const code=Object.entries(cart).map(([id,q])=>`${id}*${q}`).join(";");
-  return `Salut Mr. Chrono ! Je voudrais commander :\n${lines.join("\n")}\nTotal estimé : ≈ ${total()} €${unknown()?' + prix à confirmer':''}${bandInfo}${who?`\nDe la part de : ${who}`:''}${tel?`\nWhatsApp : ${tel}`:''}${(spin&&Object.keys(cart).some(id=>P[id].promo))?`\n🎰 Roue : −${spin.pct} % · n° ${telAff(spin.tel||'')} · code ${spin.code}`:''}\nCode : ${ocode} | ${code}`;
+  return `Salut Mr. Chrono ! Je voudrais commander :\n${lines.join("\n")}\nTotal estimé : ≈ ${total()} €${unknown()?' + prix à confirmer':''}${bandInfo}${who?`\nDe la part de : ${who}`:''}${tel?`\nWhatsApp : ${tel}`:''}${(spin&&Object.keys(cart).some(id=>eligible(P[id])))?`\n🎰 Roue : −${spin.pct} % · n° ${telAff(spin.tel||'')} · code ${spin.code}`:''}\nCode : ${ocode} | ${code}`;
 }
 const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
 
@@ -418,7 +433,7 @@ let client=null;try{client=localStorage.getItem("mrchrono-whoop-client")}catch(e
 const isBand=p=>p&&p.band==="whoop";
 const hasWhoop=()=>(cart["wh-1"]||0)>0;
 const bandPrice=()=>(hasWhoop()||client==="oui")?20:30;
-const priceOf=p=>isBand(p)?bandPrice():(p.promo&&spin&&p.prix)?promoPrice(p):(p.prix||0);
+const priceOf=p=>isBand(p)?bandPrice():eligible(p)?promoPrice(p):(p.prix||0);
 function sheet(id,bg,on){const s=document.getElementById(id),b=document.getElementById(bg);s.style.transform=on?"none":"";b.style.opacity=on?1:"";b.style.pointerEvents=on?"auto":""}
 let pendingBand=null;
 function askClient(id){pendingBand=id;sheet("qsheet","qbg",true)}
@@ -454,10 +469,14 @@ const visual=p=>p.img?`<img${p.photo?' class="full"':''} src="img/${p.img}.jpg" 
 function card(p,rank){
   const q=cart[p.id]||0, sold=p.dispo<=0;
   const best=(p.bs||(p.ventes||0)>=2)?`<span class="tag bs">Best-seller</span>`:'';
-  const tag=`<div class="tags">${p.defaut?'<span class="tag pr">−40 %</span>':p.promo?`<span class="tag pr">🎰 ${spin?'−'+spin.pct+' %':'Promo'}</span>`:''}${best}${sold?`<span class="tag out">Épuisé</span>`:p.dispo===1?`<span class="tag last">Dernière pièce</span>`:`<span class="tag ok">En stock</span>`}</div>`;
+  const tag=`<div class="tags">${eligible(p)?`<span class="tag pr">−${spin.pct} %</span>`:p.defaut?'<span class="tag pr">🎰 Défaut</span>':p.promo?'<span class="tag pr">🎰 Promo</span>':''}${best}${sold?`<span class="tag out">Épuisé</span>`:p.dispo===1?`<span class="tag last">Dernière pièce</span>`:`<span class="tag ok">En stock</span>`}</div>`;
   const price=p.opts?`<div class="price ask">Prix selon ton choix</div>`:isBand(p)?`<div style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em">Prix selon ton profil</div>`:p.prix?`<div class="price">${p.prix} €${p.was?` <s style="font-family:Inter;font-weight:500;font-size:12px;color:var(--mute)">${p.was}</s>`:''}</div>${p.info==='whoop'?'<div style="font-size:12px;color:var(--gold);font-weight:600">Abonnement inclus à vie</div>':''}`:`<div class="price ask">Prix en DM</div>`;
   let price2=price;
-  if(p.promo&&p.prix)price2=spin?`<div class="price">${promoPrice(p)} € <s class="was">${p.prix} €</s></div><div class="pl">🎰 Roue : −${spin.pct} % appliqué</div>`:`<div class="price">${p.prix} €</div><div class="pl"><a href="#roue">🎰 Jusqu'à −40 % avec la roue</a></div>`;
+  if((p.promo||p.defaut)&&p.prix){
+    if(eligible(p))price2=`<div class="price">${promoPrice(p)} € <s class="was">${p.prix} €</s></div><div class="pl">🎰 Roue : −${spin.pct} % appliqué</div>`;
+    else if(spin)price2=`<div class="price">${p.prix} €</div>`;
+    else price2=`<div class="price">${p.prix} €</div><div class="pl"><a href="#roue">${p.defaut?'🎰 −40 % avec la case violette':"🎰 Jusqu'à −20 % avec la roue"}</a></div>`;
+  }
   if(p.defaut)price2+=`<div class="pl def">Petit défaut aux aiguilles</div>`;
   let act;
   if(sold&&p.opts&&(P[p.kit]||{}).dispo>0) act=`<button data-opt="${p.id}">Voir les options</button>`;
@@ -498,8 +517,8 @@ function renderHighlights(){
   if(!show){el.innerHTML="";return}
   const top=[...DATA.products].filter(p=>p.cat!=="bracelets").sort((a,b)=>(b.ventes||0)-(a.ventes||0)).slice(0,5);
   const per=CATS.filter(c=>c.id!=="bracelets").map(c=>[c,DATA.products.filter(p=>p.cat===c.id).sort(bySales)[0]]).filter(x=>x[1]);
-  const promos=DATA.products.filter(p=>(p.defaut||p.promo)&&p.dispo>0).sort((a,b)=>(b.defaut?1:0)-(a.defaut?1:0));
-  el.innerHTML=roueSection()+`<section id="promos"><div class="sh" data-eyebrow="Promos"><h2>Les bonnes affaires</h2><small>−40 % sur les défauts · jusqu'à −40 % avec la roue</small></div><div class="grid">${promos.map(p=>card(p)).join("")}</div></section><section id="top"><div class="sh" data-eyebrow="Les plus demandées"><h2>Top 5 du moment</h2><small>Toutes catégories</small></div><div class="top5">${top.map((p,i)=>card(p,i+1)).join("")}</div></section>
+  const promos=DATA.products.filter(p=>(p.defaut||p.promo)&&p.dispo>0).sort((a,b)=>(eligible(b)-eligible(a))||((b.defaut?1:0)-(a.defaut?1:0)));
+  el.innerHTML=roueSection()+`<section id="promos"><div class="sh" data-eyebrow="Promos"><h2>Les bonnes affaires</h2><small>Tourne la roue : jusqu'à −20 % sur la sélection, −40 % sur les défauts</small></div><div class="grid">${promos.map(p=>card(p)).join("")}</div></section><section id="top"><div class="sh" data-eyebrow="Les plus demandées"><h2>Top 5 du moment</h2><small>Toutes catégories</small></div><div class="top5">${top.map((p,i)=>card(p,i+1)).join("")}</div></section>
   <section><div class="sh" data-eyebrow="Sélection"><h2>Best-seller par catégorie</h2></div><div class="catbest">${per.map(([c,p])=>`<a class="cb" href="#${c.id}"><div class="im">${visual(p)}</div><div class="lb"><small>${c.label}</small><div>${p.nom}</div><b>${p.prix?p.prix+' €':'Prix en DM'}</b></div></a>`).join("")}</div></section>`;
 }
 function renderCart(){
@@ -529,7 +548,16 @@ function renderOpt(){
     ${k?row(k,`Bracelet ${mat} seul`,`Uniquement le ${cadT} et le ${brT}, pour ta propre Royal Pop ${model}.`):''}`;
 }
 document.getElementById("oclose").onclick=document.getElementById("obg").onclick=()=>{sheet("osheet","obg",false);optId=null};
-function renderAll(){renderHighlights();renderList();renderCart();renderOpt()}
+let wonOpen=false;
+function renderWon(){
+  let el=document.getElementById("wonPage");
+  if(!wonOpen||!spin){if(el)el.classList.remove("on");document.body.style.overflow="";return}
+  if(!el){el=document.createElement("div");el.id="wonPage";document.body.appendChild(el)}
+  const items=DATA.products.filter(p=>eligible(p)&&p.dispo>0).sort(bySales);
+  el.innerHTML=`<div class="wtop"><button class="wx" data-closewon aria-label="Fermer">✕</button><div class="whi">Résultat de la roue</div><h2>🎉 −${spin.pct} % pour toi</h2><p>${spin.pct===40?"Sur les montres à petit défaut d'aiguilles":"Sur cette sélection de G-Shock"}, prix déjà réduits. Ajoute au panier et envoie ta commande depuis le numéro <b>${telAff(spin.tel)}</b>.</p><div class="code">Code : ${spin.code}</div></div><div class="grid">${items.length?items.map(p=>card(p)).join(""):'<p style="padding:20px;text-align:center;color:var(--mute)">Plus de stock sur ces modèles pour le moment.</p>'}</div><div class="wbot"><button data-closewon class="wgo">${count()?"Voir le catalogue · panier ("+count()+")":"Voir tout le catalogue"}</button></div>`;
+  el.classList.add("on");document.body.style.overflow="hidden";
+}
+function renderAll(){renderHighlights();renderList();renderCart();renderOpt();renderWon()}
 
 /* ---------- fiche info (Whoop) ---------- */
 let infoId=null;const infoEl=document.getElementById("info"),ibg=document.getElementById("ibg");
@@ -543,6 +571,8 @@ document.getElementById("iok").onclick=e=>{e.preventDefault();if(infoId)setQty(i
 /* ---------- interactions ---------- */
 document.addEventListener("click",e=>{
   if(e.target.closest("#spinBtn")){doSpin();return}
+  if(e.target.closest("[data-openwon]")){wonOpen=true;renderWon();document.getElementById("wonPage").scrollTop=0;return}
+  if(e.target.closest("[data-closewon]")){wonOpen=false;renderWon();return}
   if(e.target.closest("#zoom")){document.getElementById("zoom").classList.remove("on");return}
   const zm=e.target.closest("[data-zoom]");if(zm){const p=P[zm.dataset.zoom];document.getElementById("zimg").innerHTML=visual(p);document.getElementById("zname").textContent=p.nom;document.getElementById("zoom").classList.add("on");return}
   const fb=e.target.closest("[data-fam]");
