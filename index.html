@@ -477,7 +477,7 @@ function card(p,rank){
   const price=p.opts?`<div class="price ask">Prix selon ton choix</div>`:isBand(p)?`<div style="font-size:12px;color:var(--gold);font-weight:600;letter-spacing:.04em">Prix selon ton profil</div>`:p.prix?`<div class="price">${p.prix} €${p.was?` <s style="font-family:Inter;font-weight:500;font-size:12px;color:var(--mute)">${p.was}</s>`:''}</div>${p.info==='whoop'?'<div style="font-size:12px;color:var(--gold);font-weight:600">Abonnement inclus à vie</div>':''}`:`<div class="price ask">Prix en DM</div>`;
   let price2=price;
   if((p.promo||p.defaut)&&p.prix){
-    if(eligible(p))price2=`<div class="price">${promoPrice(p)} € <s class="was">${p.prix} €</s></div><div class="pl">🎰 Roue : −${spin.pct} % appliqué</div>${arrondi(p)>0?`<div class="pl">🎁 Arrondi à l'euro du dessous : ${eur(arrondi(p))} offerts</div>`:''}`;
+    if(eligible(p))price2=`<div class="price">${promoPrice(p)} € <s class="was">${p.prix} €</s></div><div class="pl">🎰 Roue : −${spin.pct} % appliqué · −${p.prix-promoPrice(p)} €</div>${arrondi(p)>0?`<div class="pl">🎁 Arrondi à l'euro du dessous : ${eur(arrondi(p))} offerts</div>`:''}`;
     else if(spin)price2=`<div class="price">${p.prix} €</div>`;
     else price2=`<div class="price">${p.prix} €</div><div class="pl"><a href="#roue">${p.defaut?'🎰 −40 % avec la case violette':"🎰 Jusqu'à −20 % avec la roue"}</a></div>`;
   }
