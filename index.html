@@ -362,7 +362,7 @@ const PROMO={
 PROMO.defauts.forEach(d=>{const b=DATA.products.find(p=>p.id===d.base);if(!b)return;DATA.products.push({...b,id:d.id,nom:d.nom,dispo:d.dispo,prix:b.prix,defaut:true,ventes:0,bs:false})});
 DATA.products.forEach(p=>{if(PROMO.invendus.includes(p.id))p.promo=true});
 let spin=null;try{spin=JSON.parse(localStorage.getItem("mrchrono-roue")||"null");if(spin&&!spin.tel)spin=null}catch(e){}
-const promoPrice=p=>Math.round(p.prix*(1-spin.pct/100));
+const promoPrice=p=>Math.floor(p.prix*(100-spin.pct)/100+1e-9); /* arrondi vers le bas */
 /* −10/−15/−20 % : sélection d'invendus ; −40 % (case violette) : uniquement les montres à défaut d'aiguilles */
 const eligible=p=>!!spin&&!!p.prix&&((spin.pct===40&&p.defaut)||(spin.pct<40&&p.promo));
 const SEGS=[10,15,20,10,40,10,15,20];const SA=360/SEGS.length;
