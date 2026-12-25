@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mr. Chrono — Catalogue</title>
-<meta name="description" content="G-Shock, Royal Pop et Whoop. Choisis ton modèle et commande sur WhatsApp ou Snapchat. Remise en main propre sur Bruxelles.">
+<meta name="description" content="G-Shock, Royal Pop et Whoop. Choisis ton modèle et commande sur Snapchat. Remise en main propre sur Bruxelles.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mr. Chrono">
 <meta property="og:title" content="Mr. Chrono · Catalogue">
@@ -193,7 +193,7 @@
   .order .ow{background:var(--wa);color:#04210f}
   .order .os{background:var(--snap);color:#000}
   .order.off{opacity:.35;pointer-events:none}
-  .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--txt);color:#fff;padding:12px 16px;font-size:12.5px;font-weight:600;z-index:40;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+  .toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--txt);color:#fff;padding:12px 16px;font-size:12.5px;font-weight:600;z-index:80;opacity:0;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
   .toast.on{opacity:1;transform:translateX(-50%)}
   body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cg%20fill%3D%22%23151515%22%3E%3Cpolygon%20points%3D%22108%2C165%20140%2C165%20171%2C226%20202%2C165%20234%2C165%20234%2C348%20206%2C348%20206%2C232%20171%2C296%20136%2C232%20136%2C348%20108%2C348%22/%3E%3Cpolygon%20points%3D%22300%2C165%20405%2C165%20405%2C193%20312%2C193%20298%2C207%20298%2C304%20314%2C320%20405%2C320%20405%2C348%20300%2C348%20270%2C318%20270%2C195%22/%3E%3C/g%3E%3Crect%20x%3D%22337%22%20y%3D%22238%22%20width%3D%2235%22%20height%3D%2235%22%20fill%3D%22%23e8462a%22/%3E%3C/svg%3E") center 58%/min(120vw,760px) no-repeat;opacity:.07}
   .logo-mark{width:30px;height:30px;display:block;margin:0 auto 4px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Cg%20fill%3D%22%23151515%22%3E%3Cpolygon%20points%3D%22108%2C165%20140%2C165%20171%2C226%20202%2C165%20234%2C165%20234%2C348%20206%2C348%20206%2C232%20171%2C296%20136%2C232%20136%2C348%20108%2C348%22/%3E%3Cpolygon%20points%3D%22300%2C165%20405%2C165%20405%2C193%20312%2C193%20298%2C207%20298%2C304%20314%2C320%20405%2C320%20405%2C348%20300%2C348%20270%2C318%20270%2C195%22/%3E%3C/g%3E%3Crect%20x%3D%22337%22%20y%3D%22238%22%20width%3D%2235%22%20height%3D%2235%22%20fill%3D%22%23e8462a%22/%3E%3C/svg%3E") center/contain no-repeat;background-color:#151515;border-radius:4px}
@@ -280,18 +280,18 @@
     <div class="hi">Bienvenue chez Mr. Chrono</div>
     <h1>Ta prochaine montre<br>est <em>ici.</em></h1>
     <div class="orn"><b></b></div>
-    <p>G-Shock, Royal Pop et Whoop, choisis tes modèles, ajoute-les au panier et envoie ta commande sur <b>WhatsApp</b> ou <b>Snapchat</b>. On te la remet en main propre sur Bruxelles.</p>
+    <p>G-Shock, Royal Pop et Whoop, choisis tes modèles, ajoute-les au panier et envoie ta commande sur <b>Snapchat</b>. On te la remet en main propre sur Bruxelles.</p>
     <div class="perks"><span>Remise en main propre</span><span>Stock à jour</span><span>Réponse rapide</span></div>
     <a class="cta" href="#top">Découvrir les best-sellers</a>
   </div>
   <div id="highlights"></div>
   <nav id="tabs" class="cats"></nav>
   <div id="list"></div>
-  <footer>Mr. Chrono · Snapchat <b>mister-gshock</b> · WhatsApp <b>+32 451 01 86 95</b><br>Stock mis à jour le <span id="sync"></span></footer>
+  <footer>Mr. Chrono · Snapchat <b>mister-gshock</b><br>Stock mis à jour le <span id="sync"></span></footer>
 </main>
 
 <div class="dock"><div class="dockb">
-  <a class="w" id="waMain" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.2z"/></svg>Question</a>
+  <a class="w" id="snapMain" href="https://www.snapchat.com/add/mister-gshock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2-3.2A8 8 0 1 1 21 12z"/></svg>Question</a>
   <button class="c" id="cartBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>Panier <b id="cartN">0</b></button>
 </div></div>
 
@@ -304,11 +304,12 @@
       <div class="tot"><span>Total estimé</span><b id="tot">0 €</b></div>
       <div class="note">Prix indicatif, à confirmer avec Mr. Chrono au moment de la remise.</div>
       <input id="who" placeholder="Ton prénom ou pseudo Snap" autocomplete="given-name">
-      <input id="tel" placeholder="Ton numéro WhatsApp (ex. 0470 12 34 56)" inputmode="tel" autocomplete="tel">
+      <input id="tel" placeholder="Ton numéro de téléphone (ex. 0470 12 34 56)" inputmode="tel" autocomplete="tel">
+      <input id="adr" placeholder="Ton adresse (rue, numéro, commune)" autocomplete="street-address">
       <div class="order" id="order">
-        <a class="ow" id="sendWa" href="#">WhatsApp</a>
-        <a class="os" id="sendSnap" href="https://www.snapchat.com/add/mister-gshock">Snapchat</a>
+        <a class="os" id="sendSnap" href="https://www.snapchat.com/add/mister-gshock">Envoyer sur Snapchat</a>
       </div>
+      <div class="note" style="margin:10px 0 0;text-align:center">Ta commande se copie toute seule : colle-la dans le chat Snap de <b>mister-gshock</b>.</div>
     </div>
   </div>
 </div>
@@ -341,7 +342,7 @@
       <div style="display:flex;justify-content:space-between;padding:12px 14px;color:var(--mute)"><span>Chez Whoop</span><b style="text-decoration:line-through">264 € / an</b></div>
       <div style="display:flex;justify-content:space-between;padding:12px 14px;background:var(--card2)"><span>Chez Mr. Chrono</span><b style="color:var(--gold)">130 €, une seule fois</b></div>
     </div>
-    <p style="color:var(--mute);font-size:13.5px">Pas d'abonnement à payer ensuite. Réserve le tien : envoie ta commande sur WhatsApp ou Snap, on te confirme la dispo et on fixe la remise en main propre sur Bruxelles.</p>
+    <p style="color:var(--mute);font-size:13.5px">Pas d'abonnement à payer ensuite. Réserve le tien : envoie ta commande sur Snap, on te confirme la dispo et on fixe la remise en main propre sur Bruxelles.</p>
   </div>
   <div class="foot" style="border:0"><div class="order"><a class="ow" href="#" id="iok" style="background:var(--txt);color:#000">Réserver · ajouter au panier</a></div></div>
 </div>
@@ -385,12 +386,12 @@ function wheelSvg(){
 function roueSection(){
   const n=DATA.products.filter(p=>p.promo&&p.dispo>0).length;
   const txt=spin?`🎉 Tu as gagné <b>−${spin.pct} %</b> ${spin.pct===40?"sur les montres à défaut d\'aiguilles":"sur les modèles marqués 🎰 et les montres à petit défaut d\'aiguilles"}.<br>La réduction est déjà appliquée dans le catalogue et ton panier, avec une réduction supplémentaire offerte : prix arrondis aux 5 € du dessous 🎁<br><button class="seewon" data-openwon>Voir mes montres en promo</button><br><span class="code">Code : ${spin.code}</span><br><small style="color:var(--mute)">Lié au numéro ${telAff(spin.tel)}</small>`:`Tourne la roue et gagne <b>−10 %, −15 % ou −20 %</b> sur une sélection de ${n} modèles G-Shock et sur les montres à petit défaut d\'aiguilles, ou <b>−40 %</b> sur les montres à défaut si tu tombes sur la case violette.`;
-  return `<section id="roue"><div class="sh" data-eyebrow="Jeu Mr. Chrono"><h2>La roue des promos</h2><small>Une seule partie par personne</small></div><div class="roue"><div class="wheelbox"><div class="ptr"></div>${wheelSvg()}</div><div class="rtxt">${txt}</div>${spin?'':'<label class="rtel">Ton numéro WhatsApp<input id="rtel" type="tel" inputmode="tel" placeholder="04xx xx xx xx" autocomplete="tel"></label><div class="rerr" id="rerr"></div>'}<button id="spinBtn" ${spin?'disabled':''}>${spin?'Déjà joué':'Tourner la roue'}</button><div class="rnote">Valable sur les G-Shock marquées 🎰, dans la limite du stock. Ton code est ajouté automatiquement à ta commande WhatsApp ou Snapchat. Une seule partie par numéro : le résultat est lié à ton numéro WhatsApp, rejouer donne toujours le même résultat. La commande doit venir de ce numéro.</div></div></section>`;
+  return `<section id="roue"><div class="sh" data-eyebrow="Jeu Mr. Chrono"><h2>La roue des promos</h2><small>Une seule partie par personne</small></div><div class="roue"><div class="wheelbox"><div class="ptr"></div>${wheelSvg()}</div><div class="rtxt">${txt}</div>${spin?'':'<label class="rtel">Ton numéro de téléphone<input id="rtel" type="tel" inputmode="tel" placeholder="04xx xx xx xx" autocomplete="tel"></label><div class="rerr" id="rerr"></div>'}<button id="spinBtn" ${spin?'disabled':''}>${spin?'Déjà joué':'Tourner la roue'}</button><div class="rnote">Valable sur les G-Shock marquées 🎰, dans la limite du stock. Ton code est ajouté automatiquement à ta commande Snapchat. Une seule partie par numéro : le résultat est lié à ton numéro de téléphone, rejouer donne toujours le même résultat. Indique ce même numéro dans ta commande.</div></div></section>`;
 }
 function doSpin(){
   if(spin)return;
   const tel=normTel(document.getElementById("rtel")?.value);
-  if(!tel){const er=document.getElementById("rerr");if(er)er.textContent="Entre ton numéro WhatsApp pour jouer (ex. 0470 12 34 56)";return}
+  if(!tel){const er=document.getElementById("rerr");if(er)er.textContent="Entre ton numéro de téléphone pour jouer (ex. 0470 12 34 56)";return}
   const hv=h32(tel+SEL),r=hv%100;let acc=0,pct=PROMO.roue[0];
   for(let i=0;i<PROMO.roue.length;i++){acc+=PROMO.poids[i];if(r<acc){pct=PROMO.roue[i];break}}
   const idx=SEGS.map((v,i)=>v===pct?i:-1).filter(i=>i>=0),si=idx[(hv>>>8)%idx.length];
@@ -401,7 +402,7 @@ function doSpin(){
   setTimeout(()=>{spin={pct,tel,code:"R"+pct+"-"+(h32(SEL+tel)%46656).toString(36).toUpperCase().padStart(3,"0"),rot:rot%360,t:Date.now()};const ti=document.getElementById("tel");if(ti&&!ti.value)ti.value=telAff(tel);try{localStorage.setItem("mrchrono-roue",JSON.stringify(spin))}catch(_){}track("roue/"+pct,"Roue gagnée −"+pct+" %");wonOpen=true;renderAll();document.getElementById("wonPage").scrollTop=0},4500);
 }
 DATA.products = DATA.products.filter(p=>p.img); /* seuls les produits avec photo s'affichent */
-const WHATSAPP = "32451018695";
+const SNAP = "https://www.snapchat.com/add/mister-gshock";
 const CATS = [{id:"g-shock",label:"G-Shock"},{id:"royal-pop",label:"Royal Pop"},{id:"whoop",label:"Whoop"},{id:"bracelets",label:"Bracelets"}];
 const P = Object.fromEntries(DATA.products.map(p=>[p.id,p]));
 const sq=k=>(DATA.stock&&DATA.stock[k])||0;
@@ -418,20 +419,27 @@ const MAXQ=2;
 /* ---------- stats (GoatCounter) ---------- */
 function track(path,title){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:path,title:title||path,event:true}) }catch(e){} }
 function setQty(id,q){ const prev=cart[id]||0; if(q>prev&&prev<Math.min(MAXQ,P[id].dispo)){ track("panier-ajout","Ajout au panier"); track("panier/"+id,"Panier · "+P[id].nom) } const lim=Math.min(MAXQ,P[id].dispo), want=q; q=Math.max(0,Math.min(q,lim)); if(q) cart[id]=q; else delete cart[id]; save(); renderAll(); if(want>lim&&lim>0) askMore(id) }
-function askMore(id){ const el=document.getElementById("toast"); el.innerHTML=`Maximum ${MAXQ} par modèle. Tu en veux plus ? <a href="${wa(`Salut Mr. Chrono ! J'aimerais plus de ${MAXQ} « ${P[id].nom} », tu en as en stock ?`)}" style="text-decoration:underline;font-weight:800">Demande-nous sur WhatsApp</a>`; el.style.pointerEvents="auto"; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>{el.classList.remove("on");el.style.pointerEvents=""},5000) }
+function askMore(id){ const el=document.getElementById("toast"); el.innerHTML=`Maximum ${MAXQ} par modèle. Tu en veux plus ? <a ${snapAttr(`Salut Mr. Chrono ! J'aimerais plus de ${MAXQ} « ${P[id].nom} », tu en as en stock ?`)} style="text-decoration:underline;font-weight:800">Demande-nous sur Snapchat</a>`; el.style.pointerEvents="auto"; el.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>{el.classList.remove("on");el.style.pointerEvents=""},5000) }
 const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 const total=()=>Object.entries(cart).reduce((s,[id,q])=>s+priceOf(P[id])*q,0);
 const unknown=()=>Object.keys(cart).some(id=>!priceOf(P[id]));
 
 let ocode="MC-"+Math.random().toString(36).slice(2,6).toUpperCase();
 function orderText(){
-  const who=document.getElementById("who").value.trim(), tel=document.getElementById("tel").value.trim();
+  const who=document.getElementById("who").value.trim(), tel=document.getElementById("tel").value.trim(), adr=document.getElementById("adr").value.trim();
   const lines=Object.entries(cart).map(([id,q])=>`• ${q} × ${P[id].nom}${priceOf(P[id])?` (${priceOf(P[id])} €)`:''}`);
   const bandInfo=Object.keys(cart).some(id=>isBand(P[id]))?`\nClient Whoop Mr. Chrono : ${hasWhoop()?'Whoop dans cette commande':(client==='oui'?'oui':'non')}`:'';
   const code=Object.entries(cart).map(([id,q])=>`${id}*${q}`).join(";");
-  return `Salut Mr. Chrono ! Je voudrais commander :\n${lines.join("\n")}\nTotal estimé : ≈ ${total()} €${unknown()?' + prix à confirmer':''}${bandInfo}${who?`\nDe la part de : ${who}`:''}${tel?`\nWhatsApp : ${tel}`:''}${(spin&&Object.keys(cart).some(id=>eligible(P[id])))?`\n🎰 Roue : −${spin.pct} % · n° ${telAff(spin.tel||'')} · code ${spin.code}`:''}\nCode : ${ocode} | ${code}`;
+  return `Salut Mr. Chrono ! Je voudrais commander :\n${lines.join("\n")}\nTotal estimé : ≈ ${total()} €${unknown()?' + prix à confirmer':''}${bandInfo}${who?`\nDe la part de : ${who}`:''}${tel?`\nTél : ${tel}`:''}${adr?`\nAdresse : ${adr}`:''}${(spin&&Object.keys(cart).some(id=>eligible(P[id])))?`\n🎰 Roue : −${spin.pct} % · n° ${telAff(spin.tel||'')} · code ${spin.code}`:''}\nCode : ${ocode} | ${code}`;
 }
-const wa=t=>`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(t)}`;
+/* Snapchat ne permet pas de pré-remplir un message : on le copie, le client le colle dans le chat */
+const snapAttr=t=>`href="${SNAP}" data-snapmsg="${t.replace(/&/g,"&amp;").replace(/"/g,"&quot;")}"`;
+function copySnap(t,ok){
+  const ko="Écris-nous sur Snap : mister-gshock";let done=false;
+  try{const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;top:0;left:0;opacity:0;font-size:16px";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);done=document.execCommand("copy");a.remove()}catch(e){}
+  if(done){toast(ok);return}
+  try{navigator.clipboard.writeText(t).then(()=>toast(ok),()=>toast(ko))}catch(e){toast(ko)}
+}
 
 
 /* ---------- bracelets Whoop : 20 € clients Whoop, 30 € sinon ---------- */
@@ -486,7 +494,7 @@ function card(p,rank){
   if(p.defaut)price2+=`<div class="pl def">Petit défaut aux aiguilles</div>`;
   let act;
   if(sold&&p.opts&&(P[p.kit]||{}).dispo>0) act=`<button data-opt="${p.id}">Voir les options</button>`;
-  else if(sold) act=`<a class="notify" href="${wa(`Salut ! Préviens-moi quand « ${p.nom} » est de retour 🙏`)}">Me prévenir</a>`;
+  else if(sold) act=`<a class="notify" ${snapAttr(`Salut ! Préviens-moi quand « ${p.nom} » est de retour 🙏`)}>Me prévenir</a>`;
   else if(q) act=`<div class="stepper"><button data-dec="${p.id}">−</button><span>${q} au panier</span><button data-inc="${p.id}">+</button></div>`;
   else act=p.opts?`<button data-opt="${p.id}">Voir les options</button>`:p.info==='whoop'?`<button data-info="${p.id}">Réserver la mienne</button>`:isBand(p)?`<button data-band="${p.id}">Ajouter bracelet personnalisé</button>`:`<button data-inc="${p.id}">Ajouter au panier</button>`;
   return `<div class="card ${sold?'sold':''}"><div class="vis ${p.img?'ph':''}" style="--glow:${(p.color||'#2a2a31')}40">${tag}${rank?`<span class="rank">${rank}</span>`:''}${visual(p)}</div><div class="info"><div class="name">${p.nom}</div>${price2}<div class="add">${act}</div></div></div>`;
@@ -534,7 +542,6 @@ function renderCart(){
   document.getElementById("lines").innerHTML=ids.length?ids.map(id=>{const p=P[id];return `<div class="ln"><div class="th">${visual(p)}</div><div class="t"><div>${p.nom}</div><div>${priceOf(p)?priceOf(p)+' € / pièce':'Prix en DM'}</div></div><div class="mini"><button data-dec="${id}">−</button><span>${cart[id]}</span><button data-inc="${id}">+</button></div></div>`}).join(""):`<div class="empty">Ton panier est vide.<br>Ajoute un modèle depuis le catalogue.</div>`;
   document.getElementById("tot").textContent=`≈ ${total()} €${unknown()?' +':''}`;
   document.getElementById("order").classList.toggle("off",!n);
-  document.getElementById("sendWa").href=n?wa(orderText()):"#";
 }
 
 
@@ -546,7 +553,7 @@ function renderOpt(){
   const p=P[optId],k=P[p.kit],cf=p.fam==="CF",mat=cf?"carbone forgé":"céramique";
   const model=p.nom.replace("Royal Pop ","").split(" · ")[0], cadT=p.cad, brT=p.br;
   const row=(x,title,desc)=>{const q=cart[x.id]||0,ok=x.dispo>0;
-    const ac=!ok?`<a class="notify" href="${wa(`Salut ! Préviens-moi quand « ${x.nom} » est dispo 🙏`)}">Me prévenir</a>`:q?`<div class="mini"><button data-dec="${x.id}">−</button><span>${q}</span><button data-inc="${x.id}">+</button></div>`:`<button data-inc="${x.id}">Ajouter</button>`;
+    const ac=!ok?`<a class="notify" ${snapAttr(`Salut ! Préviens-moi quand « ${x.nom} » est dispo 🙏`)}>Me prévenir</a>`:q?`<div class="mini"><button data-dec="${x.id}">−</button><span>${q}</span><button data-inc="${x.id}">+</button></div>`:`<button data-inc="${x.id}">Ajouter</button>`;
     return `<div class="ochoice ${ok?'':'off'}"><div><h4>${title}</h4><p>${desc}</p><div class="pr">${x.prix} €</div><p>${!ok?'Épuisé pour le moment':x.dispo===1?'<b style="color:var(--red)">Dernière pièce disponible</b>':'Disponible'}</p></div><div class="ac">${ac}</div></div>`};
   document.getElementById("otitle").textContent="Royal Pop "+model;
   document.getElementById("obody").innerHTML=`<img class="ohero" src="img/${p.img}.jpg" alt="">
@@ -560,7 +567,7 @@ function renderWon(){
   if(!wonOpen||!spin){if(el)el.classList.remove("on");document.body.style.overflow="";return}
   if(!el){el=document.createElement("div");el.id="wonPage";document.body.appendChild(el)}
   const items=DATA.products.filter(p=>eligible(p)&&p.dispo>0).sort(bySales);
-  el.innerHTML=`<div class="wtop"><button class="wx" data-closewon aria-label="Fermer">✕</button><div class="whi">Résultat de la roue</div><h2>🎉 −${spin.pct} % pour toi</h2><p>${spin.pct===40?"Sur les montres à petit défaut d'aiguilles":"Sur cette sélection de G-Shock (et les montres à petit défaut d'aiguilles)"}, prix déjà réduits et <b>arrondis aux 5 € du dessous</b> : réduction supplémentaire offerte par Mr. Chrono 🎁. Ajoute au panier et envoie ta commande depuis le numéro <b>${telAff(spin.tel)}</b>.</p><div class="code">Code : ${spin.code}</div></div><div class="grid">${items.length?items.map(p=>card(p)).join(""):'<p style="padding:20px;text-align:center;color:var(--mute)">Plus de stock sur ces modèles pour le moment.</p>'}</div><div class="wbot"><button data-closewon class="wgo">${count()?"Voir le catalogue · panier ("+count()+")":"Voir tout le catalogue"}</button></div>`;
+  el.innerHTML=`<div class="wtop"><button class="wx" data-closewon aria-label="Fermer">✕</button><div class="whi">Résultat de la roue</div><h2>🎉 −${spin.pct} % pour toi</h2><p>${spin.pct===40?"Sur les montres à petit défaut d'aiguilles":"Sur cette sélection de G-Shock (et les montres à petit défaut d'aiguilles)"}, prix déjà réduits et <b>arrondis aux 5 € du dessous</b> : réduction supplémentaire offerte par Mr. Chrono 🎁. Ajoute au panier et envoie ta commande sur Snapchat avec le numéro <b>${telAff(spin.tel)}</b>.</p><div class="code">Code : ${spin.code}</div></div><div class="grid">${items.length?items.map(p=>card(p)).join(""):'<p style="padding:20px;text-align:center;color:var(--mute)">Plus de stock sur ces modèles pour le moment.</p>'}</div><div class="wbot"><button data-closewon class="wgo">${count()?"Voir le catalogue · panier ("+count()+")":"Voir tout le catalogue"}</button></div>`;
   el.classList.add("on");document.body.style.overflow="hidden";
 }
 function renderAll(){renderHighlights();renderList();renderCart();renderOpt();renderWon()}
@@ -598,16 +605,13 @@ document.addEventListener("click",e=>{
 const wrap=document.getElementById("cartWrap");
 document.getElementById("cartBtn").onclick=()=>wrap.classList.add("open");
 document.getElementById("close").onclick=document.getElementById("bg").onclick=()=>wrap.classList.remove("open");
-document.getElementById("who").oninput=document.getElementById("tel").oninput=()=>{document.getElementById("sendWa").href=count()?wa(orderText()):"#"};
-document.getElementById("sendWa").addEventListener("click",()=>{ if(count()) track("commande-whatsapp","Commande envoyée sur WhatsApp") });
 document.getElementById("sendSnap").addEventListener("click",()=>{
   if(count()) track("commande-snapchat","Commande envoyée sur Snapchat");
-  const t=orderText();
-  try{navigator.clipboard.writeText(t).then(()=>toast("Commande copiée ✅ Colle-la dans le chat Snap"),()=>toast("Envoie ta liste sur Snap : mister-gshock"))}catch(e){toast("Envoie ta liste sur Snap : mister-gshock")}
+  copySnap(orderText(),"Commande copiée ✅ Colle-la dans le chat Snap");
 });
-document.getElementById("waMain").addEventListener("click",()=>track("question-whatsapp","Question sur WhatsApp"));
-document.getElementById("waMain").href=wa("Salut Mr. Chrono ! J'ai une question sur le catalogue 👀");
-let tt;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2600)}
+document.getElementById("snapMain").addEventListener("click",()=>track("question-snapchat","Question sur Snapchat"));
+document.addEventListener("click",e=>{const a=e.target.closest("[data-snapmsg]");if(a)copySnap(a.dataset.snapmsg,"Message copié ✅ Colle-le dans le chat Snap")});
+let tt;function toast(m){const el=document.getElementById("toast");el.textContent=m;el.style.pointerEvents="";el.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>el.classList.remove("on"),2600)}
 let goRp=false;
 const scrollRp=()=>{const t=document.getElementById("rpchoose");if(t)setTimeout(()=>t.scrollIntoView({behavior:"smooth",block:"start"}),60)};
 document.getElementById("heroRp").addEventListener("click",e=>{e.preventDefault();try{track("accueil-royal-pop","Clic photo d'accueil Royal Pop")}catch(_){}if(location.hash==="#royal-pop"){scrollRp();return}goRp=true;location.hash="royal-pop"});
